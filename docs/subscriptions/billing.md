@@ -2,21 +2,21 @@
 
 Modelo comercial aprobado (2026-10-27): plan **Profesional** $599 MXN/mes + IVA por clínica
 (1 veterinario incluido; +$399/mes por veterinario adicional); anual $5,990 (≈2 meses gratis;
-veterinario adicional anual $3,990). Clínicas nuevas: prueba de 14 días sin tarjeta. Clínicas
+veterinario adicional anual $3,990). Clínicas nuevas: prueba de 30 días sin tarjeta (del plan Profesional; conciliación del 11-dic, migración `20261211500001`). Clínicas
 beta existentes: 60 días de gracia. Al vencer: panel en **solo lectura** (los datos jamás se
 tocan). Decisiones y diseño: `docs/adr/0005-cobro-de-membresia.md`.
 
 ## Piezas
 
-| Pieza                                          | Dónde                                | Qué hace                                                                                                                                            |
-| ---------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Migración `20261027500001_cobro_membresia.sql` | `supabase/migrations/`               | Planes comerciales, beta inactivo + gracia 60 días, prueba 14 días, `clinic_subscription_is_current`, triggers de solo lectura, `list_public_plans` |
-| `/precios`                                     | `apps/web/src/app/(portal)/precios/` | Página pública del catálogo (RPC curada, FAQ con JSON-LD)                                                                                           |
-| `/app/facturacion`                             | `apps/web/src/app/app/facturacion/`  | Estado de la membresía + contratación (solo administradores)                                                                                        |
-| `ProveedorDePagos`                             | `apps/web/src/lib/facturacion/`      | Interfaz del proveedor (18b) + implementación Stripe por REST                                                                                       |
-| Edge Function `stripe-webhook`                 | `supabase/functions/stripe-webhook/` | Única pluma sobre `subscriptions`; detrás de `COBRO_ACTIVO`                                                                                         |
-| `scripts/stripe/setup-precios.mjs`             | `scripts/stripe/`                    | Alta idempotente de productos/precios con `lookup_key` estables                                                                                     |
-| Suite pgTAP 19                                 | `supabase/tests/database/`           | Catálogo, prueba, vigencia, solo lectura, bypass backend, reactivación                                                                              |
+| Pieza                                          | Dónde                                | Qué hace                                                                                                                                                                    |
+| ---------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migración `20261027500001_cobro_membresia.sql` | `supabase/migrations/`               | Planes comerciales, beta inactivo + gracia 60 días, prueba (hoy 30 días, ver conciliación), `clinic_subscription_is_current`, triggers de solo lectura, `list_public_plans` |
+| `/precios`                                     | `apps/web/src/app/(portal)/precios/` | Página pública del catálogo (RPC curada, FAQ con JSON-LD)                                                                                                                   |
+| `/app/facturacion`                             | `apps/web/src/app/app/facturacion/`  | Estado de la membresía + contratación (solo administradores)                                                                                                                |
+| `ProveedorDePagos`                             | `apps/web/src/lib/facturacion/`      | Interfaz del proveedor (18b) + implementación Stripe por REST                                                                                                               |
+| Edge Function `stripe-webhook`                 | `supabase/functions/stripe-webhook/` | Única pluma sobre `subscriptions`; detrás de `COBRO_ACTIVO`                                                                                                                 |
+| `scripts/stripe/setup-precios.mjs`             | `scripts/stripe/`                    | Alta idempotente de productos/precios con `lookup_key` estables                                                                                                             |
+| Suite pgTAP 19                                 | `supabase/tests/database/`           | Catálogo, prueba, vigencia, solo lectura, bypass backend, reactivación                                                                                                      |
 
 ## Activación del cobro (pasos del operador)
 

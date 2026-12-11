@@ -2,7 +2,7 @@
 -- pgTAP 19 — Fase 13: cobro de membresía
 -- ============================================================================
 -- Verifica el modelo comercial activado: planes Profesional (mensual y anual)
--- a <50% de la referencia de mercado; prueba de 14 días para clínicas nuevas;
+-- a <50% de la referencia de mercado; prueba de 30 días para clínicas nuevas;
 -- vigencia (`clinic_subscription_is_current`) con tolerancia de 7 días en
 -- past_due; y el SOLO LECTURA al vencer: las escrituras operativas del personal
 -- se bloquean en la BD (SUSCRIPCION_VENCIDA) sin tocar jamás los datos, y el
@@ -65,7 +65,7 @@ select ok(
 select pg_temp.login('00000000-0000-4000-8000-0000000013a1');
 
 -- ----------------------------------------------------------------------------
--- Alta por defecto: prueba de 14 días del plan Profesional
+-- Alta por defecto: prueba de 30 días del plan Profesional (conciliación 11-dic)
 -- ----------------------------------------------------------------------------
 select is(
   (select p.code from public.subscriptions s join public.plans p on p.id = s.plan_id
@@ -78,10 +78,10 @@ select is(
   'trialing', 'alta 2: la suscripción nace en prueba (trialing)'
 );
 select ok(
-  (select current_period_end between now() + interval '13 days' and now() + interval '15 days'
+  (select current_period_end between now() + interval '29 days' and now() + interval '31 days'
    from public.subscriptions
    where clinic_id = current_setting('vars.clinic')::uuid),
-  'alta 3: la prueba dura 14 días'
+  'alta 3: la prueba dura 30 días'
 );
 
 -- ----------------------------------------------------------------------------
@@ -180,6 +180,20 @@ select results_eq(
   $$select code, price_cents from public.list_public_plans() order by price_cents$$,
   $$values ('profesional', 59900), ('profesional_anual', 599000)$$,
   'precios 2: la RPC pública del catálogo devuelve los planes activos a anon'
+);
+
+-- ----------------------------------------------------------------------------
+-- Conciliación 11-dic: la prueba de 30 días vive en el plan Profesional
+-- ----------------------------------------------------------------------------
+select pg_temp.logout();
+select ok(
+  not (select is_active from public.plans where code = 'trial_30d'),
+  'conciliación 1: trial_30d deja de ofrecerse (no aparece en /precios)'
+);
+select is(
+  (select count(*)::int from public.subscriptions s join public.plans p on p.id = s.plan_id
+   where p.code = 'trial_30d'),
+  0, 'conciliación 2: ninguna suscripción queda en trial_30d'
 );
 
 select * from finish();
