@@ -1744,11 +1744,11 @@ export const mensajes = {
     precios: {
       metaTitulo: "Precios",
       metaDescripcion:
-        "Membresía Dogtoralia para clínicas veterinarias: agenda, expediente, recetas y portal público desde $599 MXN al mes + IVA. Prueba 14 días gratis, sin tarjeta.",
+        "Membresía Dogtoralia para clínicas veterinarias: agenda, expediente, recetas y portal público desde $599 MXN al mes + IVA. Prueba 30 días gratis, sin tarjeta.",
       heroTitulo: "Un precio simple para toda tu clínica",
       heroTexto:
         "Todo Dogtoralia — agenda, expediente clínico, recetas, vacunación, recordatorios y tu perfil público — en un solo plan por clínica, no por computadora.",
-      prueba: "14 días de prueba gratis. Sin tarjeta.",
+      prueba: "30 días de prueba gratis. Sin tarjeta.",
       metodos: "Paga con tarjeta o con PayPal.",
       porClinica: "por clínica",
       masIva: "+ IVA",
@@ -1769,14 +1769,14 @@ export const mensajes = {
       comparativa:
         "Menos de la mitad de lo que cuestan las plataformas equivalentes en México, y el precio es por clínica, no por profesional.",
       ctaTitulo: "Empieza hoy, gratis",
-      ctaTexto: "Crea tu cuenta, publica tu clínica y prueba todo el panel 14 días sin tarjeta.",
+      ctaTexto: "Crea tu cuenta, publica tu clínica y prueba todo el panel 30 días sin tarjeta.",
       ctaBoton: "Registrar mi clínica",
       faqTitulo: "Preguntas frecuentes",
       faq: [
         {
           pregunta: "¿Necesito tarjeta para probar Dogtoralia?",
           respuesta:
-            "No. La prueba de 14 días incluye todas las funciones y no pide tarjeta. Al terminar, decides si contratas el plan mensual o anual.",
+            "No. La prueba de 30 días incluye todas las funciones y no pide tarjeta. Al terminar, decides si contratas el plan mensual o anual.",
         },
         {
           pregunta: "¿Qué pasa con mis datos si no renuevo?",

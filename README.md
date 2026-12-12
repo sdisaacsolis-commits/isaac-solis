@@ -6,7 +6,7 @@ total de datos entre clínicas.
 
 > **Estado actual: Fase 13 — cobro de membresía activo, en producción (dogtoralia.mx).**
 > Plan **Profesional**: $599 MXN/mes + IVA por clínica (1 veterinario incluido; +$399/vet
-> adicional; anual $5,990), prueba de 14 días sin tarjeta, 60 días de gracia para clínicas
+> adicional; anual $5,990), prueba de 30 días sin tarjeta, 60 días de gracia para clínicas
 > beta y **solo lectura al vencer** aplicado en la base (los datos jamás se tocan). Checkout
 > con Stripe tras interfaz desacoplada, webhook activable y páginas `/precios` +
 > `/app/facturacion` (ver `docs/subscriptions/billing.md` y ADR 0005). Sobre el MVP completo

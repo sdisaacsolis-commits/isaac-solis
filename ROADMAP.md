@@ -316,6 +316,12 @@ LOCKED`) y anulación que cancela recordatorios; cartilla consolidada dinámica 
 - **Criterio de salida**: checkout de PayPal aprueba y el webhook deja la suscripción
   `active` con proveedor e id vinculados; la batería pgTAP en verde. ✅
 
+### Conciliación de la prueba gratuita (2026-12-11)
+
+- La prueba de clínicas nuevas queda en **30 días** (decisión más reciente, aplicada en
+  producción el 21-nov) pero sobre el plan **Profesional**, no un plan $0 aparte; `trial_30d`
+  sale del catálogo. Migraciones `20261121033016` (adoptada al repo) y `20261211500001`.
+
 ## Post-MVP (backlog priorizado — decisiones 1 y 2 ya confirmadas por producto)
 
 1. Recordatorios y confirmación de citas por **WhatsApp** — proveedor confirmado:

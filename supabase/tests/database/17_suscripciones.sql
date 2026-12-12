@@ -2,7 +2,7 @@
 -- pgTAP 17 — Fase 11: preparación de suscripciones
 -- ============================================================================
 -- Verifica: toda clínica recibe automáticamente una suscripción al plan por
--- defecto (desde la Fase 13: Profesional, en prueba de 14 días); el plan
+-- defecto (Profesional en prueba de 30 días, conciliación 11-dic); el plan
 -- vigente se consulta; el sistema PUEDE restringir por plan (límite de
 -- veterinarios); RLS de suscripciones (aislamiento entre clínicas, superadmin
 -- ve todo, cliente no escribe); planes activos públicos.
