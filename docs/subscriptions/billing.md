@@ -88,6 +88,27 @@ Notas de operación de PayPal:
   en PayPal (revisar la suscripción) — pendiente de automatizar **[Propuesta]**.
 - El fin del periodo se sincroniza con `billing_info.next_billing_time` en cada pago.
 
+## Mercado Pago (cuenta de AniMALL)
+
+Tercer botón de pago por plan. Diseño: `docs/adr/0007-mercadopago-tercer-proveedor.md`. No hay
+catálogo que dar de alta: cada suscripción lleva su monto. Activación:
+
+1. **Credenciales**: en mercadopago.com.mx/developers con la cuenta de AniMALL → Tus
+   integraciones → crea (o elige) la aplicación → **Credenciales de producción** → copia el
+   **Access Token** (`APP_USR-…`).
+2. **Webhook**: en la misma aplicación → Webhooks → Configurar notificaciones → modo
+   **productivo**, URL `https://izixhghxlmsfjwsbohxt.functions.supabase.co/mercadopago-webhook`,
+   eventos **Planes y suscripciones** (`subscription_preapproval` y
+   `subscription_authorized_payment`). Guarda y copia la **clave secreta**.
+3. **Vercel** (solo servidor): `MERCADOPAGO_ACCESS_TOKEN` + redeploy.
+4. **Supabase** (secretos de la función): `MERCADOPAGO_ACCESS_TOKEN`,
+   `MERCADOPAGO_WEBHOOK_SECRET` y `COBRO_ACTIVO=true`.
+5. **Probar** con el simulador de webhooks de Mercado Pago: la función debe responder 200 y
+   sus logs no deben decir "firma inválida".
+
+Montos que cobra Mercado Pago (IVA incluido): $694.84/mes o $6,948.40/año, más $462.84 (mes)
+o $4,628.40 (año) por cada veterinario adicional.
+
 ## Operación
 
 - **Vigencia** (`clinic_subscription_is_current`): `trialing`/`active` con periodo no vencido,

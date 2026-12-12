@@ -3522,6 +3522,7 @@ export type Database = {
           current_period_end: string | null
           current_period_start: string
           id: string
+          mercadopago_preapproval_id: string | null
           organization_id: string
           payment_provider: string | null
           paypal_subscription_id: string | null
@@ -3537,6 +3538,7 @@ export type Database = {
           current_period_end?: string | null
           current_period_start?: string
           id?: string
+          mercadopago_preapproval_id?: string | null
           organization_id: string
           payment_provider?: string | null
           paypal_subscription_id?: string | null
@@ -3552,6 +3554,7 @@ export type Database = {
           current_period_end?: string | null
           current_period_start?: string
           id?: string
+          mercadopago_preapproval_id?: string | null
           organization_id?: string
           payment_provider?: string | null
           paypal_subscription_id?: string | null

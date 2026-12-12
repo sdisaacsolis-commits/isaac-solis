@@ -1,6 +1,6 @@
 "use server";
 
-import { iniciarCheckoutSchema } from "@dogtoralia/validation";
+import { iniciarCheckoutSchema, type ProveedorPago } from "@dogtoralia/validation";
 import { redirect } from "next/navigation";
 
 import { env } from "@/env";
@@ -10,17 +10,19 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import { requireTenancyContext } from "@/lib/tenancy/queries";
 
+import { proveedorMercadoPago } from "./mercadopago-provider";
 import { proveedorPaypal } from "./paypal-provider";
 import { proveedorStripe } from "./stripe-provider";
 import type { ProveedorDePagos } from "./types";
 
-const PROVEEDORES: Record<"stripe" | "paypal", ProveedorDePagos> = {
+const PROVEEDORES: Record<ProveedorPago, ProveedorDePagos> = {
   stripe: proveedorStripe,
   paypal: proveedorPaypal,
+  mercadopago: proveedorMercadoPago,
 };
 
 /**
- * Inicia una sesión de Stripe Checkout para la clínica. DELGADA a propósito:
+ * Inicia el checkout del proveedor elegido (Stripe, PayPal o Mercado Pago). DELGADA a propósito:
  * valida con Zod, verifica el rol administrador (la UI solo oculta; la
  * autorización real de leer/escribir la suscripción vive en la BD) y delega el
  * cobro al proveedor (18b). El resultado del pago regresa por webhook; aquí

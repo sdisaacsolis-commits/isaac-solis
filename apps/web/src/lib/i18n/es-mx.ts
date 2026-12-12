@@ -244,6 +244,9 @@ export const mensajes = {
       pagar: "Contratar este plan",
       pagarTarjeta: "Contratar con tarjeta",
       pagarPaypal: "Contratar con PayPal",
+      pagarMercadoPago: "Contratar con Mercado Pago",
+      notaMercadoPago:
+        "Con Mercado Pago el cobro ya incluye IVA; puedes pagar con tarjeta, saldo en Mercado Pago u otros medios disponibles en tu cuenta.",
       soloAdmins: "Solo quien administra la clínica puede contratar o cambiar el plan.",
       checkoutExito:
         "¡Listo! Tu pago se está procesando; el estado de la membresía se actualizará en unos momentos.",
@@ -1765,7 +1768,7 @@ export const mensajes = {
       heroTexto:
         "Todo Dogtoralia — agenda, expediente clínico, recetas, vacunación, recordatorios y tu perfil público — en un solo plan por clínica, no por computadora.",
       prueba: "30 días de prueba gratis. Sin tarjeta.",
-      metodos: "Paga con tarjeta o con PayPal.",
+      metodos: "Paga con tarjeta, PayPal o Mercado Pago.",
       porClinica: "por clínica",
       masIva: "+ IVA",
       porMes: "al mes",

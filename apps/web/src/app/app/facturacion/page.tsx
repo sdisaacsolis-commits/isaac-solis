@@ -116,7 +116,10 @@ export default async function PaginaFacturacion({
       <section aria-label={t.planesTitulo} className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-ink">{t.planesTitulo}</h2>
         {puedeAdministrar ? (
-          <p className="text-sm text-ink-muted">{t.resumenCobro(adicionales)}</p>
+          <>
+            <p className="text-sm text-ink-muted">{t.resumenCobro(adicionales)}</p>
+            <p className="text-xs text-ink-muted">{t.notaMercadoPago}</p>
+          </>
         ) : (
           <p className="text-sm text-ink-muted">{t.soloAdmins}</p>
         )}
@@ -147,6 +150,9 @@ export default async function PaginaFacturacion({
                     </Button>
                     <Button type="submit" name="proveedor" value="paypal" variant="outline">
                       {t.pagarPaypal}
+                    </Button>
+                    <Button type="submit" name="proveedor" value="mercadopago" variant="outline">
+                      {t.pagarMercadoPago}
                     </Button>
                   </form>
                 ) : null}
