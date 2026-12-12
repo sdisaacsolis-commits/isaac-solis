@@ -15,13 +15,14 @@ import { SolicitudesEnLinea } from "@/app/app/agenda/solicitudes-en-linea";
 import { RatingStars } from "@/components/portal/rating-stars";
 import { formatearFechaHora } from "@/lib/agenda/dates";
 import { listarSolicitudesEnLinea, metricasAgenda } from "@/lib/agenda/queries";
-import { metricasConsultas } from "@/lib/clinica/queries";
+import { evaluarPreparacionReservas } from "@/lib/clinica/preparacion-reservas";
+import { estadoReservasClinica, metricasConsultas } from "@/lib/clinica/queries";
 import { mensajes } from "@/lib/i18n/es-mx";
 import { obtenerMetricasAgenda } from "@/lib/metricas/queries";
 import { metricasPacientes } from "@/lib/pets/queries";
 import { metricasRecetas } from "@/lib/recetas/queries";
 import { metricasResenas } from "@/lib/resenas/queries";
-import { etiquetasEstadoClinica } from "@/lib/roles";
+import { etiquetasEstadoClinica, puedeAdministrarClinica } from "@/lib/roles";
 import { createClient } from "@/lib/supabase/server";
 import { obtenerPlanDeClinica } from "@/lib/suscripciones/queries";
 import { requireTenancyContext } from "@/lib/tenancy/queries";
@@ -70,6 +71,15 @@ export default async function PaginaInicioPanel({
     : [null, null];
   const resenas = clinica ? await metricasResenas(clinica.id) : null;
   const plan = clinica ? await obtenerPlanDeClinica(clinica.id) : null;
+  const rolClinica = clinica
+    ? (context.clinicMemberships.find((m) => m.clinic_id === clinica.id)?.role ?? null)
+    : null;
+  const estadoReservas =
+    clinica && puedeAdministrarClinica(context.membership.role, rolClinica)
+      ? await estadoReservasClinica(clinica)
+      : null;
+  const pasosReserva = estadoReservas ? evaluarPreparacionReservas(estadoReservas) : null;
+  const pasosHechos = pasosReserva ? pasosReserva.filter((p) => p.listo).length : 0;
 
   return (
     <div className="flex flex-col gap-6">
@@ -136,6 +146,37 @@ export default async function PaginaInicioPanel({
           </CardContent>
         </Card>
       </div>
+
+      {pasosReserva && pasosHechos < pasosReserva.length ? (
+        <Card>
+          <CardHeader className="p-4">
+            <CardTitle className="text-lg">{t.reservasEnLinea.titulo}</CardTitle>
+            <CardDescription>{t.reservasEnLinea.descripcion}</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <p className="text-sm font-medium text-ink">
+              {t.reservasEnLinea.progreso(pasosHechos, pasosReserva.length)}
+            </p>
+            <ol className="flex flex-col gap-2">
+              {pasosReserva.map(({ paso, listo, href }) => (
+                <li key={paso} className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 text-sm text-ink">
+                    <Badge variant={listo ? "success" : "warning"}>
+                      {listo ? t.reservasEnLinea.listo : t.reservasEnLinea.pendiente}
+                    </Badge>
+                    {t.reservasEnLinea.pasos[paso]}
+                  </span>
+                  {listo ? null : (
+                    <Link className="text-sm text-brand-700 hover:underline" href={href}>
+                      {t.reservasEnLinea.ir}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </CardContent>
+        </Card>
+      ) : null}
 
       {plan ? (
         <Card>

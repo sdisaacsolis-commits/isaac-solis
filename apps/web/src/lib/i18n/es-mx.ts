@@ -199,6 +199,21 @@ export const mensajes = {
         canceled: "Cancelada",
       } as Record<string, string>,
     },
+    reservasEnLinea: {
+      titulo: "Recibe citas en línea desde tu ficha",
+      descripcion:
+        "Las familias ya pueden encontrarte en Dogtoralia. Completa estos pasos para que también puedan agendar contigo sin llamar.",
+      pasos: {
+        perfilPublico: "Publica tu clínica en el directorio",
+        reservaActiva: "Activa la reservación en línea",
+        servicio: "Da de alta al menos un servicio con precio",
+        horario: "Configura el horario de al menos un veterinario",
+      } as Record<string, string>,
+      listo: "Listo",
+      pendiente: "Pendiente",
+      ir: "Configurar",
+      progreso: (hechos: number, total: number) => `${hechos} de ${total} pasos completos`,
+    },
     facturacion: {
       titulo: "Facturación",
       descripcion: "Administra la membresía de tu clínica: plan, estado y renovación.",
