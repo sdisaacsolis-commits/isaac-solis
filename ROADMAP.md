@@ -322,6 +322,12 @@ LOCKED`) y anulación que cancela recordatorios; cartilla consolidada dinámica 
   producción el 21-nov) pero sobre el plan **Profesional**, no un plan $0 aparte; `trial_30d`
   sale del catálogo. Migraciones `20261121033016` (adoptada al repo) y `20261211500001`.
 
+### Mercado Pago como tercer proveedor (2026-12-12)
+
+- Botón "Contratar con Mercado Pago" en `/app/facturacion` (suscripción sin plan con IVA
+  incluido), Edge Function `mercadopago-webhook` (firma + consulta a la API) y columna
+  `mercadopago_preapproval_id`. ADR 0007; runbook en `docs/subscriptions/billing.md`.
+
 ## Post-MVP (backlog priorizado — decisiones 1 y 2 ya confirmadas por producto)
 
 1. Recordatorios y confirmación de citas por **WhatsApp** — proveedor confirmado:

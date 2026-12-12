@@ -1,3 +1,4 @@
+import { empresa, titular } from "./empresa";
 import type { DocumentoLegal } from "./tipos";
 
 /**
@@ -21,7 +22,7 @@ export const avisoPrivacidad: DocumentoLegal = {
     {
       titulo: "1. Identidad y domicilio del responsable",
       parrafos: [
-        "El responsable del tratamiento de tus datos personales es Dogtoralia, operado por [Razón social], con domicilio en [Domicilio fiscal completo, México] y correo electrónico de contacto en materia de privacidad: [correo de contacto: privacidad@dogtoralia.mx].",
+        `El responsable del tratamiento de tus datos personales es Dogtoralia, operado por ${titular}, con domicilio en ${empresa.domicilioFiscal} y correo electrónico de contacto en materia de privacidad: ${empresa.correoPrivacidad}.`,
         "Cuando utilizas la plataforma como propietario de una mascota, la clínica veterinaria que te atiende también actúa como responsable respecto de los datos clínicos que registra sobre tu mascota. Dogtoralia trata esos datos por cuenta de la clínica en calidad de encargado tecnológico, además de tratar por cuenta propia los datos de tu cuenta.",
       ],
     },

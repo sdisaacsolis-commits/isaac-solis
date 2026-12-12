@@ -52,3 +52,13 @@ desparasitación son seguimiento (**[Propuesta]** en ROADMAP).
 `supabase/tests/database/15_recordatorios.sql` (22 aserciones): aislamiento de `device_tokens`,
 registro/baja de token, procesamiento batch (service_role sí, `authenticated` no), reintentos
 con estado terminal e idempotencia del outbox. Esquemas Zod: `packages/validation` (`devices`).
+
+## Correo pidiendo reseña (`review_request`, 2026-12-12)
+
+Al completarse una cita, el trigger `appointments_solicitar_resena` encola en el mismo outbox
+un `review_request` para **2 horas después**, solo si la reseña es posible: clínica pública y
+propietario con cuenta del portal vinculada (lo que exige `submit_review`). El correo agradece
+la visita y enlaza a `/mi/opiniones`. Idempotente por cita (`<cita>:review_request`), sin datos
+clínicos en el payload. Lo envían los mismos procesadores: el oportunista del panel y la Edge
+Function `send-reminders`, que toma la base del enlace de `APP_URL` (por defecto
+`https://dogtoralia.mx`). Migración `20261212500002`, suite pgTAP 22.

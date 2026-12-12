@@ -28,6 +28,9 @@ export const env = createEnv({
     PAYPAL_CLIENT_ID: z.string().min(1).optional(),
     PAYPAL_CLIENT_SECRET: z.string().min(1).optional(),
     PAYPAL_MODE: z.enum(["live", "sandbox"]).default("live"),
+    // Mercado Pago: Access Token de producción (APP_USR-…), SOLO servidor,
+    // para crear suscripciones (preapproval).
+    MERCADOPAGO_ACCESS_TOKEN: z.string().min(1).optional(),
     // Secreto para el procesador programado de recordatorios (Edge Function /
     // cron; reservado, ver docs/appointments/notifications.md). Sin valor, el
     // outbox se procesa de forma oportunista desde el panel.
@@ -55,6 +58,7 @@ export const env = createEnv({
     PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID,
     PAYPAL_CLIENT_SECRET: process.env.PAYPAL_CLIENT_SECRET,
     PAYPAL_MODE: process.env.PAYPAL_MODE,
+    MERCADOPAGO_ACCESS_TOKEN: process.env.MERCADOPAGO_ACCESS_TOKEN,
     CRON_SECRET: process.env.CRON_SECRET,
     PET_PHOTO_SIGNED_URL_SECONDS: process.env.PET_PHOTO_SIGNED_URL_SECONDS,
     CLINICAL_FILE_MAX_MB: process.env.CLINICAL_FILE_MAX_MB,

@@ -12,6 +12,7 @@ import type { Metadata } from "next";
 
 import { formatearFecha, formatearPrecioMXN } from "@/lib/agenda/dates";
 import { iniciarCheckout } from "@/lib/facturacion/actions";
+import { proveedoresDisponibles } from "@/lib/facturacion/disponibles";
 import { listarPlanesPublicos, obtenerSuscripcionDeClinica } from "@/lib/facturacion/queries";
 import { mensajes } from "@/lib/i18n/es-mx";
 import { puedeAdministrarClinica } from "@/lib/roles";
@@ -70,6 +71,12 @@ export default async function PaginaFacturacion({
     context.clinicMemberships.find((m) => m.clinic_id === clinica.id)?.role ?? null;
   const puedeAdministrar = puedeAdministrarClinica(context.membership.role, rolClinica);
   const adicionales = Math.max(0, (typeof vets === "number" ? vets : 1) - 1);
+  const metodos = proveedoresDisponibles();
+  const etiquetaMetodo = {
+    stripe: t.pagarTarjeta,
+    paypal: t.pagarPaypal,
+    mercadopago: t.pagarMercadoPago,
+  } as const;
 
   const finPeriodo = suscripcion?.currentPeriodEnd ?? null;
   const finVigente = finPeriodo !== null && new Date(finPeriodo).getTime() > Date.now();
@@ -116,7 +123,12 @@ export default async function PaginaFacturacion({
       <section aria-label={t.planesTitulo} className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-ink">{t.planesTitulo}</h2>
         {puedeAdministrar ? (
-          <p className="text-sm text-ink-muted">{t.resumenCobro(adicionales)}</p>
+          <>
+            <p className="text-sm text-ink-muted">{t.resumenCobro(adicionales)}</p>
+            {metodos.includes("mercadopago") ? (
+              <p className="text-xs text-ink-muted">{t.notaMercadoPago}</p>
+            ) : null}
+          </>
         ) : (
           <p className="text-sm text-ink-muted">{t.soloAdmins}</p>
         )}
@@ -138,23 +150,30 @@ export default async function PaginaFacturacion({
                   <p>{t.vetAdicional(formatearPrecioMXN(p.additionalVeterinarianPriceCents))}</p>
                 ) : null}
                 {p.billingInterval === "year" ? <p>{t.ahorroAnual}</p> : null}
-                {puedeAdministrar ? (
+                {puedeAdministrar && metodos.length > 0 ? (
                   <form action={iniciarCheckout} className="mt-2 flex flex-wrap gap-2">
                     <input type="hidden" name="clinicId" value={clinica.id} />
                     <input type="hidden" name="planCode" value={p.code} />
-                    <Button type="submit" name="proveedor" value="stripe">
-                      {t.pagarTarjeta}
-                    </Button>
-                    <Button type="submit" name="proveedor" value="paypal" variant="outline">
-                      {t.pagarPaypal}
-                    </Button>
+                    {metodos.map((metodo, indice) => (
+                      <Button
+                        key={metodo}
+                        type="submit"
+                        name="proveedor"
+                        value={metodo}
+                        variant={indice === 0 ? "primary" : "outline"}
+                      >
+                        {etiquetaMetodo[metodo]}
+                      </Button>
+                    ))}
                   </form>
                 ) : null}
               </CardContent>
             </Card>
           ))}
         </div>
-        {planes.length === 0 ? <Alert>{t.noConfigurado}</Alert> : null}
+        {planes.length === 0 || (puedeAdministrar && metodos.length === 0) ? (
+          <Alert>{t.noConfigurado}</Alert>
+        ) : null}
       </section>
     </div>
   );

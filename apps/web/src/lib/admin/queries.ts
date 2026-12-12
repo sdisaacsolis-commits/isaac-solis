@@ -165,3 +165,58 @@ export async function listarActividadPlataforma(
   if (error) return [];
   return data ?? [];
 }
+
+/** Etapas del embudo, en orden (claves del jsonb de `platform_funnel`). */
+export const ETAPAS_EMBUDO = [
+  "cuentas_nuevas",
+  "clinicas_creadas",
+  "clinicas_publicas",
+  "clinicas_con_reserva",
+  "reservas_en_linea",
+  "citas_completadas",
+  "resenas",
+] as const;
+
+export type EtapaEmbudo = (typeof ETAPAS_EMBUDO)[number];
+
+export const CLAVES_MEMBRESIA = [
+  "en_prueba",
+  "pagando",
+  "pagando_paypal",
+  "pagando_tarjeta",
+  "pago_pendiente",
+  "canceladas",
+  "beta",
+] as const;
+
+export type ClaveMembresia = (typeof CLAVES_MEMBRESIA)[number];
+
+export interface EmbudoPlataforma {
+  etapas: Record<EtapaEmbudo, number>;
+  clinicasConReservaHoy: number;
+  membresias: Record<ClaveMembresia, number>;
+  ingresoMensualCents: number;
+}
+
+/** Embudo del periodo [desde, hasta); null si la RPC falla (p. ej. sin permiso). */
+export async function obtenerEmbudo(desde: Date, hasta: Date): Promise<EmbudoPlataforma | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("platform_funnel", {
+    p_desde: desde.toISOString(),
+    p_hasta: hasta.toISOString(),
+  });
+  if (error || !esObjeto(data)) return null;
+
+  const membresiasCrudas = esObjeto(data.membresias) ? data.membresias : {};
+  const etapas = Object.fromEntries(ETAPAS_EMBUDO.map((clave) => [clave, numero(data, clave)]));
+  const membresias = Object.fromEntries(
+    CLAVES_MEMBRESIA.map((clave) => [clave, numero(membresiasCrudas, clave)]),
+  );
+
+  return {
+    etapas: etapas as Record<EtapaEmbudo, number>,
+    clinicasConReservaHoy: numero(data, "clinicas_con_reserva_hoy"),
+    membresias: membresias as Record<ClaveMembresia, number>,
+    ingresoMensualCents: numero(membresiasCrudas, "ingreso_mensual_cents"),
+  };
+}

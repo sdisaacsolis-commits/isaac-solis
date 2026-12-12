@@ -63,6 +63,7 @@ export const mensajes = {
       },
     ],
     derechos: "Todos los derechos reservados.",
+    operadoPor: (titular: string) => `Operado por ${titular}.`,
     lemaPie: "Hecho en México con amor por los animales.",
   },
   auth: {
@@ -198,6 +199,21 @@ export const mensajes = {
         canceled: "Cancelada",
       } as Record<string, string>,
     },
+    reservasEnLinea: {
+      titulo: "Recibe citas en línea desde tu ficha",
+      descripcion:
+        "Las familias ya pueden encontrarte en Dogtoralia. Completa estos pasos para que también puedan agendar contigo sin llamar.",
+      pasos: {
+        perfilPublico: "Publica tu clínica en el directorio",
+        reservaActiva: "Activa la reservación en línea",
+        servicio: "Da de alta al menos un servicio con precio",
+        horario: "Configura el horario de al menos un veterinario",
+      } as Record<string, string>,
+      listo: "Listo",
+      pendiente: "Pendiente",
+      ir: "Configurar",
+      progreso: (hechos: number, total: number) => `${hechos} de ${total} pasos completos`,
+    },
     facturacion: {
       titulo: "Facturación",
       descripcion: "Administra la membresía de tu clínica: plan, estado y renovación.",
@@ -228,6 +244,9 @@ export const mensajes = {
       pagar: "Contratar este plan",
       pagarTarjeta: "Contratar con tarjeta",
       pagarPaypal: "Contratar con PayPal",
+      pagarMercadoPago: "Contratar con Mercado Pago",
+      notaMercadoPago:
+        "Con Mercado Pago el cobro ya incluye IVA; puedes pagar con tarjeta, saldo en Mercado Pago u otros medios disponibles en tu cuenta.",
       soloAdmins: "Solo quien administra la clínica puede contratar o cambiar el plan.",
       checkoutExito:
         "¡Listo! Tu pago se está procesando; el estado de la membresía se actualizará en unos momentos.",
@@ -1749,7 +1768,7 @@ export const mensajes = {
       heroTexto:
         "Todo Dogtoralia — agenda, expediente clínico, recetas, vacunación, recordatorios y tu perfil público — en un solo plan por clínica, no por computadora.",
       prueba: "30 días de prueba gratis. Sin tarjeta.",
-      metodos: "Paga con tarjeta o con PayPal.",
+      metodos: "Paga con tarjeta, PayPal o Mercado Pago.",
       porClinica: "por clínica",
       masIva: "+ IVA",
       porMes: "al mes",
@@ -2080,6 +2099,7 @@ export const mensajes = {
   admin: {
     nav: {
       panorama: "Panorama",
+      embudo: "Embudo",
       clinicas: "Clínicas",
       actividad: "Actividad",
     },
@@ -2111,6 +2131,42 @@ export const mensajes = {
         cancelled: "Canceladas",
         archived: "Archivadas",
       } as Record<string, string>,
+    },
+    embudo: {
+      titulo: "Embudo de la plataforma",
+      descripcion:
+        "De la cuenta nueva a la clínica que paga. Solo agregados de la plataforma, sin datos personales ni cookies.",
+      periodo: "Periodo",
+      periodos: { "7": "7 días", "30": "30 días", "90": "90 días" } as Record<string, string>,
+      etapasTitulo: "Etapas del periodo",
+      etapas: {
+        cuentas_nuevas: "Cuentas nuevas",
+        clinicas_creadas: "Clínicas creadas",
+        clinicas_publicas: "Publicadas en el directorio",
+        clinicas_con_reserva: "Con reserva en línea",
+        reservas_en_linea: "Reservas en línea recibidas",
+        citas_completadas: "Citas completadas",
+        resenas: "Reseñas publicadas",
+      } as Record<string, string>,
+      conversion: (pct: string) => `${pct} de la etapa anterior`,
+      reservaHoy: (n: number) =>
+        n === 1
+          ? "Hoy 1 clínica acepta reservas en línea."
+          : `Hoy ${n} clínicas aceptan reservas en línea.`,
+      membresiasTitulo: "Membresías hoy",
+      membresias: {
+        en_prueba: "En prueba",
+        pagando: "Pagando",
+        pagando_paypal: "Pagando con PayPal",
+        pagando_tarjeta: "Pagando con tarjeta",
+        pago_pendiente: "Pago pendiente",
+        canceladas: "Canceladas",
+        beta: "Beta (en gracia)",
+      } as Record<string, string>,
+      ingresoMensual: "Ingreso mensual recurrente",
+      ingresoNota:
+        "Sin IVA. Precio base de las clínicas que pagan (el anual prorrateado a 12 meses), sin veterinarios adicionales. El detalle de cada cobro está en PayPal o Stripe.",
+      error: "No se pudo cargar el embudo. Intenta de nuevo.",
     },
     clinicas: {
       titulo: "Clínicas de la plataforma",

@@ -37,3 +37,20 @@ Todas lanzan `42501` para no-superadmin.
 **dataset conocido** (citas insertadas en estados y fechas controlados), aislamiento entre
 clínicas (las citas de B no cuentan en A), permiso de personal para métricas de clínica y de
 superadmin para las de plataforma (no-autorizados denegados).
+
+## Embudo de la plataforma (`/app/admin/embudo`)
+
+Panel de superadmin que mide cada paso entre que alguien se registra y una clínica paga,
+con datos que la plataforma ya guarda (sin cookies ni terceros, así que no cambia el aviso de
+privacidad). Selector de periodo: 7, 30 o 90 días.
+
+- **Etapas del periodo**: cuentas nuevas → clínicas creadas → publicadas en el directorio →
+  con reserva en línea → reservas en línea recibidas → citas completadas → reseñas
+  publicadas. Cada tarjeta muestra la conversión contra la etapa anterior. Son conteos del
+  periodo, no cohortes: una reserva del periodo puede venir de una clínica creada antes.
+- **Membresías hoy**: en prueba, pagando (por PayPal y por tarjeta), pago pendiente,
+  canceladas y beta en gracia, más el **ingreso mensual recurrente** (sin IVA; precio base, el
+  anual prorrateado a 12 meses; los veterinarios adicionales y el detalle de cada cobro viven
+  en PayPal o Stripe).
+- Fuente: RPC `platform_funnel(desde, hasta)` (SECURITY DEFINER, solo superadmin), suite
+  pgTAP 21.

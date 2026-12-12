@@ -3522,6 +3522,7 @@ export type Database = {
           current_period_end: string | null
           current_period_start: string
           id: string
+          mercadopago_preapproval_id: string | null
           organization_id: string
           payment_provider: string | null
           paypal_subscription_id: string | null
@@ -3537,6 +3538,7 @@ export type Database = {
           current_period_end?: string | null
           current_period_start?: string
           id?: string
+          mercadopago_preapproval_id?: string | null
           organization_id: string
           payment_provider?: string | null
           paypal_subscription_id?: string | null
@@ -3552,6 +3554,7 @@ export type Database = {
           current_period_end?: string | null
           current_period_start?: string
           id?: string
+          mercadopago_preapproval_id?: string | null
           organization_id?: string
           payment_provider?: string | null
           paypal_subscription_id?: string | null
@@ -4715,6 +4718,10 @@ export type Database = {
           organization_status: Database["public"]["Enums"]["organization_status"]
         }[]
       }
+      platform_funnel: {
+        Args: { p_desde: string; p_hasta: string }
+        Returns: Json
+      }
       platform_overview: { Args: never; Returns: Json }
       platform_recent_activity: {
         Args: { p_limit?: number }
@@ -4964,6 +4971,7 @@ export type Database = {
         | "reminder_2h"
         | "cancellation"
         | "reschedule"
+        | "review_request"
       appointment_source:
         | "staff"
         | "phone"
@@ -5241,6 +5249,7 @@ export const Constants = {
         "reminder_2h",
         "cancellation",
         "reschedule",
+        "review_request",
       ],
       appointment_source: [
         "staff",

@@ -66,7 +66,7 @@ select is(
 
 -- Dominio cerrado: ningún proveedor fuera de stripe|paypal.
 select throws_ok(
-  $$update public.subscriptions set payment_provider = 'mercadopago'
+  $$update public.subscriptions set payment_provider = 'criptomonedas'
     where clinic_id = current_setting('vars.clinicB')::uuid$$,
   '23514', null,
   'paypal 5: payment_provider rechaza proveedores fuera del dominio'
@@ -79,6 +79,27 @@ select throws_ok(
     where clinic_id = current_setting('vars.clinicB')::uuid$$,
   '23505', null,
   'paypal 6: paypal_subscription_id es único entre clínicas'
+);
+
+-- ----------------------------------------------------------------------------
+-- Mercado Pago (tercer proveedor)
+-- ----------------------------------------------------------------------------
+select has_column('public', 'subscriptions', 'mercadopago_preapproval_id',
+  'mercadopago 1: subscriptions.mercadopago_preapproval_id existe');
+select lives_ok(
+  $$update public.subscriptions
+    set payment_provider = 'mercadopago', mercadopago_preapproval_id = 'MP-TEST0001',
+        status = 'active', current_period_start = now(),
+        current_period_end = now() + interval '30 days'
+    where clinic_id = current_setting('vars.clinicB')::uuid$$,
+  'mercadopago 2: el backend vincula una suscripción de Mercado Pago'
+);
+select throws_ok(
+  $$update public.subscriptions
+    set payment_provider = 'mercadopago', mercadopago_preapproval_id = 'MP-TEST0001'
+    where clinic_id = current_setting('vars.clinicA')::uuid$$,
+  '23505', null,
+  'mercadopago 3: mercadopago_preapproval_id es único entre clínicas'
 );
 
 select * from finish();

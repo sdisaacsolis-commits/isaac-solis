@@ -17,8 +17,8 @@ export const planCodeSchema = z.enum(PLAN_CODES, {
 
 export type PlanCode = z.infer<typeof planCodeSchema>;
 
-/** Proveedores de pago habilitados (Fase 14: Stripe tarjetas + PayPal). */
-export const PAYMENT_PROVIDERS = ["stripe", "paypal"] as const;
+/** Proveedores de pago habilitados: Stripe (tarjetas), PayPal y Mercado Pago. */
+export const PAYMENT_PROVIDERS = ["stripe", "paypal", "mercadopago"] as const;
 
 export const proveedorPagoSchema = z.enum(PAYMENT_PROVIDERS, {
   errorMap: () => ({ message: "Selecciona un método de pago válido." }),

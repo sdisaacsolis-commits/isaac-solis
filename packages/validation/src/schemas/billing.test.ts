@@ -54,11 +54,20 @@ describe("iniciarCheckoutSchema", () => {
     expect(porDefecto.proveedor).toBe("stripe");
   });
 
+  it("acepta Mercado Pago como proveedor", () => {
+    const resultado = iniciarCheckoutSchema.parse({
+      clinicId: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      planCode: "profesional_anual",
+      proveedor: "mercadopago",
+    });
+    expect(resultado.proveedor).toBe("mercadopago");
+  });
+
   it("rechaza proveedores fuera del catálogo", () => {
     const resultado = iniciarCheckoutSchema.safeParse({
       clinicId: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
       planCode: "profesional",
-      proveedor: "mercadopago",
+      proveedor: "criptomonedas",
     });
     expect(resultado.success).toBe(false);
   });

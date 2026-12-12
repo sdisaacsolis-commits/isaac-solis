@@ -344,3 +344,38 @@ export async function metricasConsultas(
     walkInsHoy: walkInsRes.count ?? 0,
   };
 }
+
+/**
+ * Estado de la clínica para recibir citas en línea (perfil público, reserva
+ * activada, servicios y horarios activos). Conteos con la sesión del usuario;
+ * RLS decide qué ve. Null si alguna lectura falla: la UI omite el aviso.
+ */
+export async function estadoReservasClinica(
+  clinica: Pick<Tables<"clinics">, "id" | "is_public" | "accepts_online_booking">,
+): Promise<{
+  esPublica: boolean;
+  aceptaReservas: boolean;
+  serviciosActivos: number;
+  horariosActivos: number;
+} | null> {
+  const supabase = await createClient();
+  const [servicios, horarios] = await Promise.all([
+    supabase
+      .from("clinic_services")
+      .select("id", { count: "exact", head: true })
+      .eq("clinic_id", clinica.id)
+      .eq("active", true),
+    supabase
+      .from("veterinarian_schedules")
+      .select("id", { count: "exact", head: true })
+      .eq("clinic_id", clinica.id)
+      .eq("active", true),
+  ]);
+  if (servicios.error || horarios.error) return null;
+  return {
+    esPublica: clinica.is_public,
+    aceptaReservas: clinica.accepts_online_booking,
+    serviciosActivos: servicios.count ?? 0,
+    horariosActivos: horarios.count ?? 0,
+  };
+}
