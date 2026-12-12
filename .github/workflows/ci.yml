@@ -132,6 +132,7 @@ jobs:
           - send-reminders
           - stripe-webhook
           - paypal-webhook
+          - mercadopago-webhook
     steps:
       - name: Checkout
         uses: actions/checkout@v4

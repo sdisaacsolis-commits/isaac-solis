@@ -1,3 +1,4 @@
+import { titular } from "./empresa";
 import type { DocumentoLegal } from "./tipos";
 
 /**
@@ -11,7 +12,7 @@ export const terminos: DocumentoLegal = {
   titulo: "Términos y Condiciones",
   actualizado: "2026-07-29",
   introduccion: [
-    "Estos Términos y Condiciones («Términos») regulan el acceso y uso de la plataforma Dogtoralia, operada por [Razón social] («Dogtoralia», «nosotros»). Al crear una cuenta o utilizar el servicio, aceptas estos Términos. Si no estás de acuerdo, no utilices la plataforma.",
+    `Estos Términos y Condiciones («Términos») regulan el acceso y uso de la plataforma Dogtoralia, operada por ${titular} («Dogtoralia», «nosotros»). Al crear una cuenta o utilizar el servicio, aceptas estos Términos. Si no estás de acuerdo, no utilices la plataforma.`,
   ],
   secciones: [
     {

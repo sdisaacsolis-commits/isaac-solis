@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Tables } from "@dogtoralia/types";
 
+import { env } from "@/env";
 import { getEmailProvider } from "@/lib/email";
 import { logOperational } from "@/lib/log";
 import { createClient } from "@/lib/supabase/server";
@@ -34,6 +35,7 @@ const ASUNTOS: Record<string, (folio: string) => string> = {
   reminder_2h: (f) => `Recordatorio: tu cita es en unas horas · ${f}`,
   cancellation: (f) => `Cita cancelada · ${f}`,
   reschedule: (f) => `Tu cita cambió de horario · ${f}`,
+  review_request: (f) => `¿Cómo te fue en tu visita? · ${f}`,
 };
 
 const ENCABEZADOS: Record<string, string> = {
@@ -42,6 +44,7 @@ const ENCABEZADOS: Record<string, string> = {
   reminder_2h: "Tu cita es hoy, en unas horas.",
   cancellation: "Tu cita fue cancelada.",
   reschedule: "Tu cita cambió de fecha u hora.",
+  review_request: "Gracias por tu visita. Tu opinión ayuda a otras familias a elegir veterinario.",
 };
 
 function escapeHtml(v: string): string {
@@ -67,6 +70,10 @@ export function armarCorreoCita(notificacion: Notificacion): {
     : "";
   const encabezado = ENCABEZADOS[notificacion.type] ?? "Información de tu cita.";
   const subject = (ASUNTOS[notificacion.type] ?? ((f: string) => `Tu cita · ${f}`))(folio);
+  const cierre =
+    notificacion.type === "review_request"
+      ? `Deja tu opinión en ${env.NEXT_PUBLIC_APP_URL}/mi/opiniones`
+      : "Si necesitas mover o cancelar la cita, contacta a tu clínica.";
 
   const lineas = [
     notificacion.recipient_name ? `Hola, ${notificacion.recipient_name}:` : "Hola:",
@@ -78,7 +85,7 @@ export function armarCorreoCita(notificacion: Notificacion): {
     `Clínica: ${clinica}`,
     `Folio: ${folio}`,
     "",
-    "Si necesitas mover o cancelar la cita, contacta a tu clínica.",
+    cierre,
     "— Dogtoralia · Gestión veterinaria",
   ].filter((l) => l !== "");
 
@@ -94,7 +101,7 @@ export function armarCorreoCita(notificacion: Notificacion): {
         <tr><td style="padding:2px 12px 2px 0;color:#5a6b70;">Clínica</td><td>${escapeHtml(clinica)}</td></tr>
         <tr><td style="padding:2px 12px 2px 0;color:#5a6b70;">Folio</td><td>${escapeHtml(folio)}</td></tr>
       </table>
-      <p style="margin:0;color:#5a6b70;font-size:13px;">Si necesitas mover o cancelar la cita, contacta a tu clínica.</p>
+      <p style="margin:0;color:#5a6b70;font-size:13px;">${escapeHtml(cierre)}</p>
     </div>
   </body>
 </html>`;
