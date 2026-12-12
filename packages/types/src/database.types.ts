@@ -4715,6 +4715,10 @@ export type Database = {
           organization_status: Database["public"]["Enums"]["organization_status"]
         }[]
       }
+      platform_funnel: {
+        Args: { p_desde: string; p_hasta: string }
+        Returns: Json
+      }
       platform_overview: { Args: never; Returns: Json }
       platform_recent_activity: {
         Args: { p_limit?: number }

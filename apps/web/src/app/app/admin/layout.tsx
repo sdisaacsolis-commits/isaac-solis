@@ -10,6 +10,7 @@ const t = mensajes.admin;
 
 const subenlaces = [
   { href: "/app/admin", etiqueta: t.nav.panorama },
+  { href: "/app/admin/embudo", etiqueta: t.nav.embudo },
   { href: "/app/admin/clinicas", etiqueta: t.nav.clinicas },
   { href: "/app/admin/actividad", etiqueta: t.nav.actividad },
 ];

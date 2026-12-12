@@ -2081,6 +2081,7 @@ export const mensajes = {
   admin: {
     nav: {
       panorama: "Panorama",
+      embudo: "Embudo",
       clinicas: "Clínicas",
       actividad: "Actividad",
     },
@@ -2112,6 +2113,42 @@ export const mensajes = {
         cancelled: "Canceladas",
         archived: "Archivadas",
       } as Record<string, string>,
+    },
+    embudo: {
+      titulo: "Embudo de la plataforma",
+      descripcion:
+        "De la cuenta nueva a la clínica que paga. Solo agregados de la plataforma, sin datos personales ni cookies.",
+      periodo: "Periodo",
+      periodos: { "7": "7 días", "30": "30 días", "90": "90 días" } as Record<string, string>,
+      etapasTitulo: "Etapas del periodo",
+      etapas: {
+        cuentas_nuevas: "Cuentas nuevas",
+        clinicas_creadas: "Clínicas creadas",
+        clinicas_publicas: "Publicadas en el directorio",
+        clinicas_con_reserva: "Con reserva en línea",
+        reservas_en_linea: "Reservas en línea recibidas",
+        citas_completadas: "Citas completadas",
+        resenas: "Reseñas publicadas",
+      } as Record<string, string>,
+      conversion: (pct: string) => `${pct} de la etapa anterior`,
+      reservaHoy: (n: number) =>
+        n === 1
+          ? "Hoy 1 clínica acepta reservas en línea."
+          : `Hoy ${n} clínicas aceptan reservas en línea.`,
+      membresiasTitulo: "Membresías hoy",
+      membresias: {
+        en_prueba: "En prueba",
+        pagando: "Pagando",
+        pagando_paypal: "Pagando con PayPal",
+        pagando_tarjeta: "Pagando con tarjeta",
+        pago_pendiente: "Pago pendiente",
+        canceladas: "Canceladas",
+        beta: "Beta (en gracia)",
+      } as Record<string, string>,
+      ingresoMensual: "Ingreso mensual recurrente",
+      ingresoNota:
+        "Sin IVA. Precio base de las clínicas que pagan (el anual prorrateado a 12 meses), sin veterinarios adicionales. El detalle de cada cobro está en PayPal o Stripe.",
+      error: "No se pudo cargar el embudo. Intenta de nuevo.",
     },
     clinicas: {
       titulo: "Clínicas de la plataforma",
