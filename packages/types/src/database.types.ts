@@ -4968,6 +4968,7 @@ export type Database = {
         | "reminder_2h"
         | "cancellation"
         | "reschedule"
+        | "review_request"
       appointment_source:
         | "staff"
         | "phone"
@@ -5245,6 +5246,7 @@ export const Constants = {
         "reminder_2h",
         "cancellation",
         "reschedule",
+        "review_request",
       ],
       appointment_source: [
         "staff",

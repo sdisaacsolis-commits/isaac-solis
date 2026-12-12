@@ -205,12 +205,16 @@ function envolverHtml(encabezado: string, filas: Array<[string, string]>, pie: s
 
 // --- Armado de correos -----------------------------------------------------
 
+/** Base pública de la app para enlaces en correos (p. ej. pedir reseña). */
+const APP_URL = Deno.env.get("APP_URL") ?? "https://dogtoralia.mx";
+
 const ASUNTOS_CITA: Record<string, (folio: string) => string> = {
   confirmation: (f) => `Cita confirmada · ${f}`,
   reminder_24h: (f) => `Recordatorio: tu cita es mañana · ${f}`,
   reminder_2h: (f) => `Recordatorio: tu cita es en unas horas · ${f}`,
   cancellation: (f) => `Cita cancelada · ${f}`,
   reschedule: (f) => `Tu cita cambió de horario · ${f}`,
+  review_request: (f) => `¿Cómo te fue en tu visita? · ${f}`,
 };
 
 const ENCABEZADOS_CITA: Record<string, string> = {
@@ -219,6 +223,7 @@ const ENCABEZADOS_CITA: Record<string, string> = {
   reminder_2h: "Tu cita es hoy, en unas horas.",
   cancellation: "Tu cita fue cancelada.",
   reschedule: "Tu cita cambió de fecha u hora.",
+  review_request: "Gracias por tu visita. Tu opinión ayuda a otras familias a elegir veterinario.",
 };
 
 /** Arma el correo de una notificación de cita desde su payload no clínico. */
@@ -232,6 +237,9 @@ function armarCorreoCita(fila: NotificationRow): EmailContent {
   const cuando = inicio ? formatearFechaHora(inicio, timezone) : "";
   const encabezado = ENCABEZADOS_CITA[fila.type] ?? "Información de tu cita.";
   const asunto = (ASUNTOS_CITA[fila.type] ?? ((f: string) => `Tu cita · ${f}`))(folio);
+  const cierre = fila.type === "review_request"
+    ? `Deja tu opinión en ${APP_URL}/mi/opiniones`
+    : "Si necesitas mover o cancelar la cita, contacta a tu clínica.";
 
   const lineas = [
     fila.recipient_name ? `Hola, ${fila.recipient_name}:` : "Hola:",
@@ -243,7 +251,7 @@ function armarCorreoCita(fila: NotificationRow): EmailContent {
     `Clínica: ${clinica}`,
     `Folio: ${folio}`,
     "",
-    "Si necesitas mover o cancelar la cita, contacta a tu clínica.",
+    cierre,
     "— Dogtoralia · Gestión veterinaria",
   ].filter((l) => l !== "");
 
@@ -257,7 +265,7 @@ function armarCorreoCita(fila: NotificationRow): EmailContent {
     html: envolverHtml(
       encabezado,
       filasDetalle,
-      "Si necesitas mover o cancelar la cita, contacta a tu clínica.",
+      cierre,
     ),
   };
 }
