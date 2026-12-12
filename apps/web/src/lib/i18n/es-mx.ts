@@ -63,6 +63,7 @@ export const mensajes = {
       },
     ],
     derechos: "Todos los derechos reservados.",
+    operadoPor: (titular: string) => `Operado por ${titular}.`,
     lemaPie: "Hecho en México con amor por los animales.",
   },
   auth: {

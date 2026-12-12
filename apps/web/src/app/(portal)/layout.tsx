@@ -2,6 +2,7 @@ import { Button } from "@dogtoralia/ui";
 import Link from "next/link";
 
 import { mensajes } from "@/lib/i18n/es-mx";
+import { titular } from "@/lib/legal/empresa";
 
 const { marca, inicio, portalPublico } = mensajes;
 const pie = portalPublico.footer;
@@ -79,7 +80,8 @@ export default function PortalPublicoLayout({ children }: Readonly<{ children: R
         <div className="border-t border-border">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-sm text-ink-muted sm:flex-row">
             <p>
-              © {new Date().getFullYear()} {marca.nombre}. {inicio.derechos}
+              © {new Date().getFullYear()} {marca.nombre}. {inicio.derechos}{" "}
+              {inicio.operadoPor(titular)}
             </p>
             <p>{inicio.lemaPie}</p>
           </div>
