@@ -1,7 +1,7 @@
-import { SERVICE_CATEGORIES } from "@dogtoralia/types";
 import type { MetadataRoute } from "next";
 
 import { env } from "@/env";
+import { guias } from "@/lib/portal/guias";
 import {
   buscarClinicasPublicas,
   listarCiudadesPublicas,
@@ -23,12 +23,13 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.NEXT_PUBLIC_APP_URL;
   const url = (ruta: string) => new URL(ruta, base).toString();
-  const ahora = new Date();
 
   const fijas: MetadataRoute.Sitemap = [
-    { url: url("/"), lastModified: ahora, changeFrequency: "daily", priority: 1 },
-    { url: url("/buscar"), lastModified: ahora, changeFrequency: "daily", priority: 0.9 },
-    { url: url("/precios"), lastModified: ahora, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/"), changeFrequency: "daily", priority: 1 },
+    { url: url("/buscar"), changeFrequency: "daily", priority: 0.9 },
+    { url: url("/precios"), changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/para-clinicas"), changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/guias"), changeFrequency: "weekly", priority: 0.7 },
     { url: url("/aviso-de-privacidad"), changeFrequency: "yearly", priority: 0.2 },
     { url: url("/terminos"), changeFrequency: "yearly", priority: 0.2 },
   ];
@@ -44,13 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const directoriosServicio: MetadataRoute.Sitemap = ciudades.flatMap((ciudad) =>
-    SERVICE_CATEGORIES.filter((categoria) => categoria !== "other").map((categoria) => ({
-      url: url(`/servicios/${categoria}/${slugificarCiudad(ciudad.city)}`),
-      changeFrequency: "weekly" as const,
-      priority: 0.6,
-    })),
-  );
+  // Sin páginas de servicio por ciudad en el sitemap: solo se indexa oferta real publicada.
 
   const fichasClinica: MetadataRoute.Sitemap = clinicas.map((clinica) => ({
     url: url(`/clinicas/${encodeURIComponent(clinica.slug)}`),
@@ -58,5 +53,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...fijas, ...directoriosCiudad, ...directoriosServicio, ...fichasClinica];
+  const rutasGuias: MetadataRoute.Sitemap = guias.map((g) => ({
+    url: url(`/guias/${g.slug}`),
+    lastModified: g.fecha,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...fijas, ...rutasGuias, ...directoriosCiudad, ...fichasClinica];
 }

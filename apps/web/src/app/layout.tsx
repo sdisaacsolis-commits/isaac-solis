@@ -1,6 +1,6 @@
 import "./globals.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 // Importar `env` aquí fuerza la validación de variables de entorno al arrancar/compilar.
 import { env } from "@/env";
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   },
   description: mensajes.meta.descripcion,
   metadataBase: new URL(env.NEXT_PUBLIC_APP_URL),
+  applicationName: mensajes.marca.nombre,
   openGraph: {
     type: "website",
     siteName: mensajes.marca.nombre,
@@ -26,6 +27,8 @@ export const metadata: Metadata = {
     description: mensajes.meta.descripcion,
   },
 };
+
+export const viewport: Viewport = { themeColor: "#00959B" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

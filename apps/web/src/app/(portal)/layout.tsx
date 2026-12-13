@@ -74,11 +74,17 @@ export default function PortalPublicoLayout({ children }: Readonly<{ children: R
             >
               Crear cuenta gratis
             </Link>
+            <Link className="text-ink-muted hover:text-ink hover:underline" href="/guias">
+              Guías
+            </Link>
           </nav>
           <nav aria-label={pie.profesionales} className="flex flex-col gap-2 text-sm">
             <p className="font-semibold text-ink">{pie.profesionales}</p>
             <Link className="text-ink-muted hover:text-ink hover:underline" href="/registro">
               {pie.crearCuentaPro}
+            </Link>
+            <Link className="text-ink-muted hover:text-ink hover:underline" href="/para-clinicas">
+              Para clínicas
             </Link>
             <Link className="text-ink-muted hover:text-ink hover:underline" href="/precios">
               {pie.precios}
