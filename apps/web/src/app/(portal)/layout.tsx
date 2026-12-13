@@ -33,11 +33,22 @@ export default function PortalPublicoLayout({ children }: Readonly<{ children: R
               </Link>
             </Button>
             <Button asChild className="px-3 sm:px-4">
-              <Link href="/registro">{inicio.crearCuenta}</Link>
+              <Link href="/registro?next=/mi">{inicio.crearCuenta}</Link>
             </Button>
           </div>
         </div>
       </header>
+
+      <p className="border-b border-border bg-brand-50 px-6 py-2.5 text-center text-sm text-ink">
+        Con la garantía de{" "}
+        <a
+          href="https://animall.com.mx"
+          className="font-semibold text-brand-700 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          AniMALL
+        </a>
+        , nuestra empresa hermana
+      </p>
 
       <main className="flex-1">{children}</main>
 
@@ -50,6 +61,12 @@ export default function PortalPublicoLayout({ children }: Readonly<{ children: R
             </Link>
             <Link className="text-ink-muted hover:text-ink hover:underline" href="/mi">
               {pie.miPortal}
+            </Link>
+            <Link
+              className="text-ink-muted hover:text-ink hover:underline"
+              href="/registro?next=/mi"
+            >
+              Crear cuenta gratis
             </Link>
           </nav>
           <nav aria-label={pie.profesionales} className="flex flex-col gap-2 text-sm">

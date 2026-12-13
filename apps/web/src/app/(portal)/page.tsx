@@ -1,6 +1,7 @@
 import { SERVICE_CATEGORIES } from "@dogtoralia/types";
 import { Button } from "@dogtoralia/ui";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -177,6 +178,20 @@ export default async function PaginaInicio() {
               </p>
             </div>
           ) : null}
+
+          <figure className="mt-12">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-border shadow-md sm:aspect-[21/9]">
+              <Image
+                src="/images/dogtoralia-hero-premium.jpg"
+                alt="Veterinaria revisando con estetoscopio a un perro tranquilo en una consulta luminosa"
+                fill
+                priority
+                sizes="(min-width: 1152px) 1104px, 100vw"
+                className="object-cover object-right"
+              />
+            </div>
+            <figcaption className="mt-2 text-xs text-ink-muted">Imagen ilustrativa</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -371,15 +386,30 @@ export default async function PaginaInicio() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link href="/buscar">{t.duenosCta}</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/registro?next=/mi">Crear cuenta gratis</Link>
               </Button>
             </div>
           </div>
 
           {/* Clínicas */}
           <div className="rounded-card border border-border bg-surface p-8 shadow-sm">
+            <figure className="mb-6">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border">
+                <Image
+                  src="/images/dogtoralia-para-clinicas-premium.jpg"
+                  alt="Veterinaria recibiendo a un perro en una recepción luminosa"
+                  fill
+                  sizes="(min-width: 1024px) 528px, 100vw"
+                  className="object-cover object-right"
+                />
+              </div>
+              <figcaption className="mt-2 text-xs text-ink-muted">Imagen ilustrativa</figcaption>
+            </figure>
             <h3 className="text-2xl font-bold tracking-tight text-ink">{t.clinicasTitulo}</h3>
             <p className="mt-3 text-ink-muted">{t.clinicasTexto}</p>
             <ul className="mt-6 flex flex-col gap-4">
