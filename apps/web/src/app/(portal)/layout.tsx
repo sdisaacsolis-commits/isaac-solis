@@ -1,4 +1,5 @@
 import { Button } from "@dogtoralia/ui";
+import Image from "next/image";
 import Link from "next/link";
 
 import { mensajes } from "@/lib/i18n/es-mx";
@@ -18,11 +19,16 @@ export default function PortalPublicoLayout({ children }: Readonly<{ children: R
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-6">
           <Link
             href="/"
-            className="whitespace-nowrap text-lg font-bold tracking-tight text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-xl"
+            className="flex items-center gap-2.5 whitespace-nowrap text-lg font-bold tracking-tight text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-xl"
           >
-            <span aria-hidden="true" className="hidden min-[360px]:inline">
-              🐾{" "}
-            </span>
+            <Image
+              src="/logo-dogtoralia.svg"
+              alt=""
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9"
+            />
             {marca.nombre}
           </Link>
           <div className="flex items-center gap-2">
@@ -96,9 +102,12 @@ export default function PortalPublicoLayout({ children }: Readonly<{ children: R
         </div>
         <div className="border-t border-border">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-sm text-ink-muted sm:flex-row">
-            <p>
-              © {new Date().getFullYear()} {marca.nombre}. {inicio.derechos}{" "}
-              {inicio.operadoPor(titular)}
+            <p className="flex items-center gap-2.5">
+              <Image src="/logo-dogtoralia.svg" alt="" width={28} height={28} className="h-7 w-7" />
+              <span>
+                © {new Date().getFullYear()} {marca.nombre}. {inicio.derechos}{" "}
+                {inicio.operadoPor(titular)}
+              </span>
             </p>
             <p>{inicio.lemaPie}</p>
           </div>
