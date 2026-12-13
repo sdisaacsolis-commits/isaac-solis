@@ -12,3 +12,6 @@ supabase/functions/
 next-env.d.ts
 # Generado por Supabase CLI (byte a byte; el CI verifica drift):
 packages/types/src/database.types.ts
+
+# Plantillas de correo de Supabase Auth: se pegan tal cual en el panel de Supabase.
+supabase/templates

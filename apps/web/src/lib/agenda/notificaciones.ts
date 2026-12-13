@@ -4,6 +4,7 @@ import type { Tables } from "@dogtoralia/types";
 
 import { env } from "@/env";
 import { getEmailProvider } from "@/lib/email";
+import { titular } from "@/lib/legal/empresa";
 import { logOperational } from "@/lib/log";
 import { createClient } from "@/lib/supabase/server";
 
@@ -87,6 +88,7 @@ export function armarCorreoCita(notificacion: Notificacion): {
     "",
     cierre,
     "— Dogtoralia · Gestión veterinaria",
+    `Dogtoralia es operado por ${titular}.`,
   ].filter((l) => l !== "");
 
   const html = `<!doctype html>
@@ -103,6 +105,7 @@ export function armarCorreoCita(notificacion: Notificacion): {
       </table>
       <p style="margin:0;color:#5a6b70;font-size:13px;">${escapeHtml(cierre)}</p>
     </div>
+    <p style="max-width:520px;margin:16px auto 0;color:#8a9a9e;font-size:12px;line-height:1.5;text-align:center;">Dogtoralia es operado por ${escapeHtml(titular)}.</p>
   </body>
 </html>`;
 

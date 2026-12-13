@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { DESTINO_POR_DEFECTO, resolveSafeNext } from "./redirects";
+import {
+  DESTINO_ONBOARDING,
+  DESTINO_POR_DEFECTO,
+  resolveConfirmNext,
+  resolveSafeNext,
+} from "./redirects";
 
 describe("resolveSafeNext", () => {
   it("acepta rutas internas", () => {
@@ -19,5 +24,37 @@ describe("resolveSafeNext", () => {
 
   it("respeta un fallback personalizado", () => {
     expect(resolveSafeNext("://x", "/app/onboarding")).toBe("/app/onboarding");
+  });
+});
+
+describe("resolveConfirmNext", () => {
+  const app = "https://dogtoralia.mx";
+
+  it("toma el next interno del RedirectTo absoluto de la propia app", () => {
+    expect(
+      resolveConfirmNext("https://dogtoralia.mx/confirmar?next=%2Finvitaciones%2Fabc", app),
+    ).toBe("/invitaciones/abc");
+  });
+
+  it("acepta una ruta de la propia app y rutas relativas", () => {
+    expect(resolveConfirmNext("https://dogtoralia.mx/app/configuracion", app)).toBe(
+      "/app/configuracion",
+    );
+    expect(resolveConfirmNext("/actualizar-contrasena", app)).toBe("/actualizar-contrasena");
+  });
+
+  it("rechaza hosts ajenos, URLs inválidas y ausencia de valor", () => {
+    expect(
+      resolveConfirmNext("https://evil.mx/confirmar?next=%2Fapp", app, DESTINO_ONBOARDING),
+    ).toBe(DESTINO_ONBOARDING);
+    expect(resolveConfirmNext("https://dogtoralia.mx.evil.mx/app", app)).toBe(DESTINO_POR_DEFECTO);
+    expect(resolveConfirmNext("no es url", app)).toBe(DESTINO_POR_DEFECTO);
+    expect(resolveConfirmNext(null, app)).toBe(DESTINO_POR_DEFECTO);
+  });
+
+  it("no acepta un next externo escondido dentro del RedirectTo propio", () => {
+    expect(
+      resolveConfirmNext("https://dogtoralia.mx/confirmar?next=https%3A%2F%2Fevil.mx", app),
+    ).toBe(DESTINO_POR_DEFECTO);
   });
 });
