@@ -1,3 +1,5 @@
+import { titular } from "@/lib/legal/empresa";
+
 import type { InvitationEmailInput } from "./types";
 
 /** Asunto del correo de invitación (es-MX). */
@@ -22,6 +24,7 @@ export function textoInvitacion(input: InvitationEmailInput): string {
     "",
     "Si no esperabas este correo, puedes ignorarlo con seguridad.",
     "— Dogtoralia · Gestión veterinaria",
+    `Dogtoralia es operado por ${titular}.`,
   ].join("\n");
 }
 
@@ -58,6 +61,7 @@ export function htmlInvitacion(input: InvitationEmailInput): string {
         Si no esperabas este correo, puedes ignorarlo con seguridad.
       </p>
     </div>
+    <p style="max-width:520px;margin:16px auto 0;color:#8a9a9e;font-size:12px;line-height:1.5;text-align:center;">Dogtoralia es operado por ${escapeHtml(titular)}.</p>
   </body>
 </html>`;
 }

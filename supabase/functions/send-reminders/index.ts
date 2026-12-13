@@ -199,11 +199,17 @@ function envolverHtml(encabezado: string, filas: Array<[string, string]>, pie: s
       ${tablaHtml(filas)}
       <p style="margin:0;color:#5a6b70;font-size:13px;">${escapeHtml(pie)}</p>
     </div>
+    <p style="max-width:520px;margin:16px auto 0;color:#8a9a9e;font-size:12px;line-height:1.5;text-align:center;">Dogtoralia es operado por ${
+    escapeHtml(TITULAR)
+  }.</p>
   </body>
 </html>`;
 }
 
 // --- Armado de correos -----------------------------------------------------
+
+/** Titular legal (espejo de apps/web/src/lib/legal/empresa.ts). */
+const TITULAR = "Plaza Animal Productos y Servicios, S.A. de C.V. (AniMALL)";
 
 /** Base pública de la app para enlaces en correos (p. ej. pedir reseña). */
 const APP_URL = Deno.env.get("APP_URL") ?? "https://dogtoralia.mx";
@@ -253,6 +259,7 @@ function armarCorreoCita(fila: NotificationRow): EmailContent {
     "",
     cierre,
     "— Dogtoralia · Gestión veterinaria",
+    `Dogtoralia es operado por ${TITULAR}.`,
   ].filter((l) => l !== "");
 
   const filasDetalle: Array<[string, string]> = [["Mascota", mascota]];
@@ -294,6 +301,7 @@ function armarCorreoVacuna(fila: NotificationRow): EmailContent {
     "",
     "Agenda la siguiente dosis con tu clínica para mantener a tu mascota protegida.",
     "— Dogtoralia · Gestión veterinaria",
+    `Dogtoralia es operado por ${TITULAR}.`,
   ].filter((l) => l !== "");
 
   const filasDetalle: Array<[string, string]> = [
