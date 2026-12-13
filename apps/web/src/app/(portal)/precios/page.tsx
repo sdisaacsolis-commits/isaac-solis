@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description: t.metaDescripcion,
   alternates: { canonical: "/precios" },
   openGraph: { title: t.metaTitulo, description: t.metaDescripcion, url: "/precios" },
+  twitter: { card: "summary_large_image", title: t.metaTitulo, description: t.metaDescripcion },
 };
 
 // El catálogo cambia poco: se revalida cada hora (igual que el sitemap).
@@ -52,6 +53,12 @@ export default async function PaginaPrecios() {
         <p className="text-sm text-ink-muted">{t.metodos}</p>
       </header>
 
+      {planes.length === 0 ? (
+        <p className="rounded-lg border border-border bg-surface-muted px-4 py-6 text-center text-ink-muted">
+          Todavía no hay planes publicados en el catálogo. No anunciamos precios que no estén
+          confirmados aquí; puedes registrar tu clínica y revisar esta página cuando se publiquen.
+        </p>
+      ) : null}
       <section aria-label={t.metaTitulo} className="grid gap-6 sm:grid-cols-2">
         {planes.map((plan) => (
           <Card key={plan.code} className="flex flex-col">

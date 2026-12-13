@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   title: mensajes.portalPublico.meta.tituloBuscar,
   description: mensajes.portalPublico.meta.descripcionBuscar,
   alternates: { canonical: "/buscar" },
+  openGraph: { title: mensajes.portalPublico.meta.tituloBuscar, description: mensajes.portalPublico.meta.descripcionBuscar, url: "/buscar" },
+  twitter: { card: "summary_large_image", title: mensajes.portalPublico.meta.tituloBuscar, description: mensajes.portalPublico.meta.descripcionBuscar },
 };
 
 export default async function PaginaBuscar({
@@ -86,9 +88,19 @@ export default async function PaginaBuscar({
       </form>
 
       {visibles.length === 0 ? (
-        <p className="rounded-lg border border-border bg-surface-muted px-4 py-6 text-ink-muted">
-          {t.vacio}
-        </p>
+        <div className="rounded-lg border border-border bg-surface-muted px-4 py-6 text-ink-muted">
+          <p>{t.vacio}</p>
+          <p className="mt-2">
+            Dogtoralia publica solo clínicas reales con datos confirmados, sin fichas de
+            demostración. Si todavía no hay una cerca de ti, crea tu cuenta de dueño o registra
+            tu clínica. Ante una urgencia, acude de inmediato a una clínica veterinaria.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button asChild><Link href="/registro?next=/mi">Crear cuenta gratis</Link></Button>
+            <Button asChild variant="outline"><Link href="/para-clinicas">Registrar mi clínica</Link></Button>
+            <Button asChild variant="ghost"><Link href="/guias">Leer las guías</Link></Button>
+          </div>
+        </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {visibles.map((clinica) => (
