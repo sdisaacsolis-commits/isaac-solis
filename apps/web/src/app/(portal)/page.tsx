@@ -135,33 +135,39 @@ export default async function PaginaInicio() {
     <>
       <JsonLd data={datosOrganizacionYSitio()} />
       {/* ============================ HERO ============================ */}
-      <section className="relative overflow-hidden border-b border-border">
+      <section className="relative overflow-hidden border-b border-border bg-ink">
+        <Image
+          src="/images/dogtoralia-hero-premium.jpg"
+          alt="Veterinaria revisando con estetoscopio a un perro tranquilo en una consulta luminosa"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[74%_center] sm:object-right"
+        />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[36rem]"
-          style={{
-            background:
-              "radial-gradient(46% 55% at 82% 0%, color-mix(in oklch, var(--color-accent-400) 42%, transparent), transparent 70%)," +
-              "radial-gradient(50% 60% at 8% 0%, color-mix(in oklch, var(--color-brand-300) 38%, transparent), transparent 66%)," +
-              "radial-gradient(62% 72% at 50% -15%, var(--color-brand-100), transparent 72%)",
-          }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/10 sm:via-black/45 sm:to-transparent"
         />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pb-16 pt-16 sm:pt-24">
-          <p className="inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-800">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/45 to-transparent"
+        />
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 pt-16 sm:pb-24 sm:pt-24">
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
             <span aria-hidden="true">🇲🇽</span> {t.heroEtiqueta}
           </p>
-          <h1 className="mt-5 max-w-[16ch] text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-5 max-w-[16ch] text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl">
             {t.heroTituloInicio}{" "}
-            <span className="italic text-brand-600">{t.heroTituloEnfasis}</span>
+            <span className="italic text-brand-300">{t.heroTituloEnfasis}</span>
             {t.heroTituloFin}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-ink-muted">{t.heroSubtitulo}</p>
+          <p className="mt-6 max-w-2xl text-lg text-white/90">{t.heroSubtitulo}</p>
 
           <div className="mt-8 max-w-3xl">
             <BuscadorPublico ciudades={ciudades} />
           </div>
-          <p className="mt-4 flex items-center gap-2 text-sm text-ink-muted">
-            <span className="text-brand-600">
+          <p className="mt-4 flex items-center gap-2 text-sm text-white/85">
+            <span className="text-brand-300">
               <Palomita />
             </span>
             {t.heroNota}
@@ -169,29 +175,17 @@ export default async function PaginaInicio() {
 
           {mostrarMetricas ? (
             <div className="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-3">
-              <p className="text-lg text-ink">
-                <span className="text-2xl font-extrabold tracking-tight text-brand-700 [font-variant-numeric:tabular-nums]">
+              <p className="text-lg text-white">
+                <span className="text-2xl font-extrabold tracking-tight text-white [font-variant-numeric:tabular-nums]">
                   {totalClinicas}
                 </span>{" "}
-                <span className="text-ink-muted">{t.metricaClinicas(totalClinicas)}</span>{" "}
-                <span className="text-ink-muted">{t.metricaCiudades(ciudades.length)}</span>
+                <span className="text-white/85">{t.metricaClinicas(totalClinicas)}</span>{" "}
+                <span className="text-white/85">{t.metricaCiudades(ciudades.length)}</span>
               </p>
             </div>
           ) : null}
 
-          <figure className="mt-12">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-border shadow-md sm:aspect-[21/9]">
-              <Image
-                src="/images/dogtoralia-hero-premium.jpg"
-                alt="Veterinaria revisando con estetoscopio a un perro tranquilo en una consulta luminosa"
-                fill
-                priority
-                sizes="(min-width: 1152px) 1104px, 100vw"
-                className="object-cover object-right"
-              />
-            </div>
-            <figcaption className="mt-2 text-xs text-ink-muted">Imagen ilustrativa</figcaption>
-          </figure>
+          <p className="absolute bottom-3 right-6 text-xs text-white/70">Imagen ilustrativa</p>
         </div>
       </section>
 
